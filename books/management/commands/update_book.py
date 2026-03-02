@@ -19,13 +19,13 @@ class Command(BaseCommand):
         try:
             book = Book.objects.get(title=title)
 
-            self.stdout.write(f"Before: {book}, Pages: {book.pages}")
+            self.stdout.write(f"Before: {book.title}, Pages: {book.pages}")
 
             book.pages = updated_pages
             book.save()
 
             book.refresh_from_db()
 
-            self.stdout.write(f"After: {book}, Pages: {book.pages}")
+            self.stdout.write(f"After: {book.title}, Pages: {book.pages}")
         except Book.DoesNotExist:
             raise CommandError("Book not found")

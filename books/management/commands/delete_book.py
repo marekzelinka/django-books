@@ -17,7 +17,7 @@ class Command(BaseCommand):
         try:
             book = Book.objects.get(title=title)
 
-            self.stdout.write(f"Deleting: {book}")
+            self.stdout.write(f"Deleting: {book.title}")
 
             book.delete()
 

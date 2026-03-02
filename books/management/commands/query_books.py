@@ -12,4 +12,4 @@ class Command(BaseCommand):
         books = Book.objects.all()
 
         for book in books:
-            self.stdout.write(f"{book} by {book.author.name}")
+            self.stdout.write(f"{book.title} by {book.author.name}")
