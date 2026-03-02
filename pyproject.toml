@@ -1,0 +1,26 @@
+[project]
+name = "django-books"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0.2",
+    "django-types>=0.23.0",
+]
+
+[tool.pyrefly]
+project-includes = [
+    "**/*.py*",
+    "**/*.ipynb",
+]
+project-excludes = ["**/migrations/*.py"]
+
+[tool.ruff]
+extend-exclude = ["**/migrations/*.py"]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.54.0",
+    "ruff>=0.15.4",
+]
