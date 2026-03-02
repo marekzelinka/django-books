@@ -9,15 +9,15 @@ class Command(BaseCommand):
     help = "Queries book by title and updates page count"
 
     def add_arguments(self, parser: CommandParser) -> None:
-        parser.add_argument("id", type=int)
+        parser.add_argument("title", type=str)
         parser.add_argument("pages", type=int)
 
     def handle(self, *args: Any, **options: Any) -> str | None:
-        book_id: int = options["id"]
+        title: int = options["title"]
         updated_pages: int = options["pages"]
 
         try:
-            book = Book.objects.get(pk=book_id)
+            book = Book.objects.get(title=title)
 
             self.stdout.write(f"Before: {book.title}, Pages: {book.pages}")
 
@@ -28,4 +28,4 @@ class Command(BaseCommand):
 
             self.stdout.write(f"After: {book.title}, Pages: {book.pages}")
         except Book.DoesNotExist:
-            raise CommandError(f'Book "{book_id}" does not exist')
+            raise CommandError("Book not found")
