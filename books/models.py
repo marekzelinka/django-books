@@ -30,12 +30,13 @@ class Book(models.Model):
 
     id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=200)
-    author_id: int
-    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
     publication_date = models.DateField()
     isbn = models.CharField(max_length=13, unique=True)
     genre = models.CharField(max_length=3, choices=GENRE_CHOICES, default="FIC")
     pages = models.PositiveIntegerField(default=0)
+
+    author_id: int
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
 
     def __str__(self) -> str:
         return self.title
